@@ -1,0 +1,4 @@
+plugins { id 'com.android.application' }
+android { namespace 'ru.pinkos.home'; compileSdk 35
+ defaultConfig { applicationId 'ru.pinkos.home'; minSdk 26; targetSdk 33; versionCode 1; versionName '1.0' }
+}

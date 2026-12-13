@@ -1,0 +1,14 @@
+workflows:
+  android:
+    name: Pink OS Android APK
+    instance_type: linux_x2
+    environment:
+      java: 17
+    scripts:
+      - name: Build APK
+        script: |
+          curl -fsSL https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp/pink-gradle
+          /tmp/pink-gradle/gradle-8.9/bin/gradle :app:assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
